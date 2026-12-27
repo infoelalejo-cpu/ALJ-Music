@@ -1,5 +1,6 @@
 #pragma once
 #include <juce_audio_utils/juce_audio_utils.h>
+#include "HarmonyEngine.h"
 
 // Texto con acentos (UTF-8)
 inline juce::String u (const char* s) { return juce::String::fromUTF8 (s); }
@@ -33,4 +34,10 @@ public:
 private:
     float value (const char* id) const { return apvts.getRawParameterValue (id)->load(); }
     juce::SmoothedValue<float> inGain, gainL, gainR;
+    alj::Detector detector;
+    alj::Shifter voices[4], corrector;
+    float level[4] {}, ratios[4] { 1, 1, 1, 1 }, fix = 1, lfo = 0;
+    std::vector<float> echo[2], chorusBuf[2];
+    int echoPos = 0, chorusPos = 0;
+    juce::Reverb reverbFx;
 };
